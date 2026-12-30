@@ -77,6 +77,7 @@ class _AccuGoldAppState extends State<AccuGoldApp> {
               )
             : PreloadSplashScreen(
                 key: const ValueKey('preload_splash'),
+                engine: _engine,
                 onFinished: () {
                   setState(() => _preloadComplete = true);
                 },

@@ -137,14 +137,20 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      widget.engine.hyperLiveEnabled
-                          ? 'بث لحظي مباشر • $timeStr'
-                          : 'البث متوقف مؤقتاً',
-                      style: const TextStyle(
-                        color: AccuColors.textSecondary,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        widget.engine.hyperLiveEnabled
+                            ? (widget.engine.hasLiveConnection
+                                ? 'متصل بالسوق الحي • آخر مزامنة $timeStr'
+                                : 'جاري جلب الأسعار الحقيقية...')
+                            : 'التحديث التلقائي متوقف',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AccuColors.textSecondary,
+                          fontSize: 11.2,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -458,10 +464,10 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
                 context, widget.engine.goldItems[2], widget.engine),
           ),
           MarketItemCard(
-            item: widget.engine.silverItems[2], // فضة 925
+            item: widget.engine.silverItems[1], // فضة 925
             engine: widget.engine,
             onTap: () => showItemDetailCalculatorSheet(
-                context, widget.engine.silverItems[2], widget.engine),
+                context, widget.engine.silverItems[1], widget.engine),
           ),
           MarketItemCard(
             item: widget.engine.fxItems[1], // اليورو
