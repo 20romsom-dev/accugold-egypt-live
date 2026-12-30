@@ -31,7 +31,7 @@ class _ItemDetailSheet extends StatefulWidget {
 class _ItemDetailSheetState extends State<_ItemDetailSheet> {
   final TextEditingController _qtyController = TextEditingController(text: '10');
   double _qty = 10.0;
-  bool _includeWorkmanship = true;
+  bool _includeWorkmanship = false;
 
   Color _accent() {
     switch (widget.item.category) {
@@ -50,7 +50,7 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
     switch (widget.item.category) {
       case AssetCategory.gold:
       case AssetCategory.silver:
-        return 'الوزن / العدد';
+        return 'الوزن (جرام / عدد)';
       case AssetCategory.fx:
       case AssetCategory.crypto:
         return 'المبلغ / الكمية';
@@ -83,12 +83,12 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
         return Padding(
           padding: EdgeInsets.only(bottom: bottomInset),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 22),
             decoration: BoxDecoration(
               color: AccuColors.bgSurface,
               borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(28)),
-              border: Border.all(color: accent.withValues(alpha: 0.35)),
+                  const BorderRadius.vertical(top: Radius.circular(24)),
+              border: Border.all(color: accent.withValues(alpha: 0.30)),
             ),
             child: SingleChildScrollView(
               child: Column(
@@ -97,139 +97,71 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                 children: [
                   Center(
                     child: Container(
-                      width: 44,
-                      height: 4.5,
+                      width: 38,
+                      height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.20),
-                        borderRadius: BorderRadius.circular(8),
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                              color: accent.withValues(alpha: 0.45)),
-                        ),
-                        child: Text(
-                          widget.item.badgeText,
-                          style: TextStyle(
-                            color: accent,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 15,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.item.titleAr,
-                              style: const TextStyle(
-                                color: AccuColors.textPrimary,
-                                fontSize: 17.5,
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: accent.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              widget.item.badgeText,
+                              style: TextStyle(
+                                color: accent,
                                 fontWeight: FontWeight.w900,
+                                fontSize: 13.5,
                               ),
                             ),
-                            Text(
-                              widget.item.subtitleAr,
-                              style: const TextStyle(
-                                color: AccuColors.textSecondary,
-                                fontSize: 12,
-                              ),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            widget.item.titleAr,
+                            style: const TextStyle(
+                              color: AccuColors.textPrimary,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w900,
                             ),
-                          ],
+                          ),
+                        ],
+                      ),
+                      Text(
+                        widget.engine.formatPrice(widget.item.sellEgp),
+                        style: TextStyle(
+                          color: accent,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  // Live Sparkline Chart Box
+                  const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: AccuColors.bgCard,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'سعر البيع اللحظي',
-                                  style: TextStyle(
-                                    color: AccuColors.textSecondary,
-                                    fontSize: 11.5,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  widget.engine
-                                      .formatPrice(widget.item.sellEgp),
-                                  style: TextStyle(
-                                    color: accent,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                const Text(
-                                  'سعر الشراء',
-                                  style: TextStyle(
-                                    color: AccuColors.textSecondary,
-                                    fontSize: 11.5,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  widget.engine.formatPrice(widget.item.buyEgp),
-                                  style: const TextStyle(
-                                    color: AccuColors.textPrimary,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        LiveSparkline(
-                          data: widget.item.sparkline,
-                          lineColor: accent,
-                          width: double.infinity,
-                          height: 64,
-                        ),
-                      ],
+                    child: LiveSparkline(
+                      data: widget.item.sparkline,
+                      lineColor: accent,
+                      height: 48,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  // Interactive Quantity / Gram Calculator
-                  Text(
-                    'حاسبة القيمة الفورية (${_unitLabel()})',
-                    style: const TextStyle(
-                      color: AccuColors.textPrimary,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 14,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
                   Row(
                     children: [
                       Expanded(
@@ -240,23 +172,24 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                           style: const TextStyle(
                             color: AccuColors.textPrimary,
                             fontWeight: FontWeight.w800,
-                            fontSize: 16,
+                            fontSize: 15.5,
                           ),
                           decoration: InputDecoration(
+                            isDense: true,
                             filled: true,
                             fillColor: AccuColors.bgCard,
                             labelText: _unitLabel(),
                             labelStyle: const TextStyle(
-                                color: AccuColors.textSecondary),
+                                color: AccuColors.textSecondary, fontSize: 12),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide: BorderSide(
-                                  color: accent.withValues(alpha: 0.30)),
+                                  color: accent.withValues(alpha: 0.25)),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                               borderSide:
-                                  BorderSide(color: accent, width: 1.5),
+                                  BorderSide(color: accent, width: 1.4),
                             ),
                           ),
                           onChanged: (v) {
@@ -265,10 +198,10 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                           },
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 8),
                       for (final preset in [1.0, 5.0, 10.0, 50.0])
                         Padding(
-                          padding: const EdgeInsets.only(right: 5),
+                          padding: const EdgeInsets.only(right: 4),
                           child: GestureDetector(
                             onTap: () {
                               HapticFeedback.selectionClick();
@@ -280,12 +213,12 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                             },
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 12),
+                                  horizontal: 9, vertical: 10),
                               decoration: BoxDecoration(
                                 color: _qty == preset
                                     ? accent
                                     : AccuColors.bgCardElevated,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
                                 preset.toStringAsFixed(0),
@@ -294,7 +227,7 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                                       ? const Color(0xFF090B10)
                                       : AccuColors.textPrimary,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: 12.5,
+                                  fontSize: 12,
                                 ),
                               ),
                             ),
@@ -302,9 +235,9 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                         ),
                     ],
                   ),
-                  if (widget.item.workmanshipEgp > 0) ...[
-                    const SizedBox(height: 10),
+                  if (widget.item.workmanshipEgp > 0)
                     SwitchListTile.adaptive(
+                      dense: true,
                       contentPadding: EdgeInsets.zero,
                       activeThumbColor: accent,
                       value: _includeWorkmanship,
@@ -313,52 +246,45 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
                         setState(() => _includeWorkmanship = val);
                       },
                       title: Text(
-                        'إضافة متوسط المصنعية والدمغة (+${widget.engine.formatPrice(widget.item.workmanshipEgp)} للوحدة)',
+                        '+ مصنعية (${widget.engine.formatPrice(widget.item.workmanshipEgp)})',
                         style: const TextStyle(
                           color: AccuColors.textSecondary,
-                          fontSize: 12.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                  ],
-                  const SizedBox(height: 12),
-                  // Simultaneous 3-Currency Live Valuation Breakdown (EGP / USD / TRY)
+                  const SizedBox(height: 10),
                   Container(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AccuColors.bgCardElevated,
-                          accent.withValues(alpha: 0.14),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: accent.withValues(alpha: 0.35)),
+                      color: AccuColors.bgCardElevated,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: accent.withValues(alpha: 0.28)),
                     ),
                     child: Column(
                       children: [
-                        _CurrencyTotalRow(
+                        _TotalRow(
                           flag: '🇪🇬',
-                          label: 'الإجمالي بالجنيه المصري',
+                          code: 'EGP',
                           value: '${totalEgp.toStringAsFixed(2)} ج.م',
                           highlight: widget.engine.selectedCurrency ==
                               DisplayCurrency.egp,
                           accent: accent,
                         ),
-                        const Divider(color: Colors.white12, height: 16),
-                        _CurrencyTotalRow(
+                        const Divider(color: Colors.white12, height: 14),
+                        _TotalRow(
                           flag: '🇺🇸',
-                          label: 'الإجمالي بالدولار الأمريكي',
+                          code: 'USD',
                           value: '\$${totalUsd.toStringAsFixed(2)}',
                           highlight: widget.engine.selectedCurrency ==
                               DisplayCurrency.usd,
                           accent: accent,
                         ),
-                        const Divider(color: Colors.white12, height: 16),
-                        _CurrencyTotalRow(
+                        const Divider(color: Colors.white12, height: 14),
+                        _TotalRow(
                           flag: '🇹🇷',
-                          label: 'الإجمالي بالليرة التركية',
+                          code: 'TRY',
                           value: '₺${totalTry.toStringAsFixed(2)}',
                           highlight: widget.engine.selectedCurrency ==
                               DisplayCurrency.tryLira,
@@ -377,16 +303,16 @@ class _ItemDetailSheetState extends State<_ItemDetailSheet> {
   }
 }
 
-class _CurrencyTotalRow extends StatelessWidget {
+class _TotalRow extends StatelessWidget {
   final String flag;
-  final String label;
+  final String code;
   final String value;
   final bool highlight;
   final Color accent;
 
-  const _CurrencyTotalRow({
+  const _TotalRow({
     required this.flag,
-    required this.label,
+    required this.code,
     required this.value,
     required this.highlight,
     required this.accent,
@@ -397,28 +323,21 @@ class _CurrencyTotalRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Text(flag, style: const TextStyle(fontSize: 16)),
-            const SizedBox(width: 8),
-            Text(
-              label,
-              style: TextStyle(
-                color: highlight
-                    ? AccuColors.textPrimary
-                    : AccuColors.textSecondary,
-                fontWeight: highlight ? FontWeight.w800 : FontWeight.w600,
-                fontSize: 13,
-              ),
-            ),
-          ],
+        Text(
+          '$flag $code',
+          style: TextStyle(
+            color:
+                highlight ? AccuColors.textPrimary : AccuColors.textSecondary,
+            fontWeight: FontWeight.w800,
+            fontSize: 13,
+          ),
         ),
         Text(
           value,
           style: TextStyle(
             color: highlight ? accent : AccuColors.textPrimary,
             fontWeight: FontWeight.w900,
-            fontSize: highlight ? 16.5 : 14.5,
+            fontSize: highlight ? 16 : 14.5,
           ),
         ),
       ],

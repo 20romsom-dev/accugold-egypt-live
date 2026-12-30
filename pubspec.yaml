@@ -1,7 +1,7 @@
 name: accugold_egypt
-description: "AccuGold Egypt — Hyper-Active Gold, Silver, Currencies & Crypto Live Market Android Application by AccuDesign (accudesign.net)"
+description: "AccuGold Egypt — Live Gold, Silver, FX & Crypto Android Application by AccuDesign (accudesign.net)"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.0
@@ -24,5 +24,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/
+    - assets/images/app_icon.png
     - assets/icons/
