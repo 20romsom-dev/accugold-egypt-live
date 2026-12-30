@@ -10,6 +10,15 @@
 
 ---
 
+## 📲 تحميل ملف التطبيق المباشر (Direct APK Download)
+
+اضغط على الرابط المناسب لهاتفك لتحميل ملف الـ APK الجاهز للتثبيت فوراً:
+
+- 🚀 **[تحميل النسخة السريعة لأغلب هواتف الأندرويد الحديثة — `AccuGold-Egypt-arm64-v1.0.0.apk` (19 MB)](https://github.com/20romsom-dev/accugold-egypt-live/raw/main/downloads/AccuGold-Egypt-arm64-v1.0.0.apk)**
+- 📦 **[تحميل النسخة الشاملة لكل المعالجات (Universal APK) — `AccuGold-Egypt-Universal-v1.0.0.apk` (51 MB)](https://github.com/20romsom-dev/accugold-egypt-live/raw/main/downloads/AccuGold-Egypt-Universal-v1.0.0.apk)**
+
+---
+
 ## ✨ أبرز المميزات (Hyper-Active Features)
 
 1. **شاشة تحميل سينمائية متحركة (Animated Preload Splash Screen)**:
@@ -26,13 +35,6 @@
    - **تاب العملات الرقمية (Crypto Live)**: `BTC`, `ETH`, `USDT`, `PAXG` (الذهب الرقمي)، `BNB`, `SOL`, `XRP` بتحديث حي من الشبكة ومحرك البث اللحظي.
 5. **أيقونات مولدة متحركة وتأثيرات ضغط فيزيائية (Spring & Shimmer Micro-Interactions)**:
    - اهتزاز لمسي خفيف (`Haptic Feedback`)، ارتداد زنبركي، ولمعان ضوئي (`Specular Shimmer`) عند الضغط على أي بطاقة أو تبويب.
-
----
-
-## 📦 تحميل ملف التطبيق المباشر (APK)
-
-يمكنك تحميل النسخة النهائية الجاهزة للتثبيت على أجهزة أندرويد مباشرة من صفحة الإصدارات (**Releases**) في هذا المستودع:
-- **`AccuGold-Egypt-v1.0.0.apk`**
 
 ---
 
